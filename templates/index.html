@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+</head>
+<body style="background-color: antiquewhite;">
+
+    <form action="/predict" method ='post'>
+        <table cellspacing="10" cellpadding="10"  width = "1000" align="center" style="border: #78c3d8; background-color: rgb(194, 178, 158); align-items:center;border-radius: 5cap;">
+            <caption><h2 style="color:blue;">Heart Disease Prediction</h2></caption>
+
+            <tr>
+                <td><label for="age">Age</label></td>
+                <td><input type="number" id="age" name="age" required value="{{age}}"></td>
+            </tr>
+
+            <tr>
+                <td><label for="sex">Sex</label></td>
+                <td>
+                    <select name="sex" id="sex" required aria-valuenow="{{sex}}"> 
+                        <option value="" disabled selected>Sex</option>
+                        <option value="0" style="background-color: blueviolet;">Female</option>
+                        <option value="1">Male</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="cp">Chest Pain Type</label></td>
+                <td>
+                    <select name="cp" id="cp" required>
+                        <option value="" disabled selected>Chest Pain</option>
+                        <option value="0">Typical Angina</option>
+                        <option value="1">Atypical Angina</option>
+                        <option value="2">Non-anginal Pain</option>
+                        <option value="3">Asymptomatic</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="trestbps">Resting Blood Pressure</label></td>
+                <td><input type="number" id="trestbps" name="trestbps" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="chol">Serum Cholesterol</label></td>
+                <td><input type="number" id="chol" name="chol" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="fbs">Fasting Blood Sugar &gt; 120 mg/dl</label></td>
+                <td>
+                    <select name="fbs" id="fbs" required>
+                        <option value="" disabled selected>Fasting Blood Sugar</option>
+                        <option value="0">False</option>
+                        <option value="1">True</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="restecg">Resting ECG Result</label></td>
+                <td>
+                    <select name="restecg" id="restecg" required>
+                        <option value="" disabled selected>ECG Result</option>
+                        <option value="0">Normal</option>
+                        <option value="1">ST-T Wave Abnormality</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="thalach">Maximum Heart Rate Achieved</label></td>
+                <td><input type="number" id="thalach" name="thalach" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="exang">Exercise Induced Angina</label></td>
+                <td>
+                    <select name="exang" id="exang" required>
+                        <option value="" disabled selected>Angina</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+
+
+
+            <tr>
+                <td><label for="oldpeak">Oldpeak (ST Depression)</label></td>
+                <td><input type="number" step="0.1" id="oldpeak" name="oldpeak" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="slope">Slope of ST Segment</label></td>
+                <td>
+                    <select name="slope" id="slope" required>
+                        <option value="" disabled selected>Slope</option>
+                        <option value="0">Upsloping</option>
+                        <option value="1">Flat</option>
+                        <option value="2">Downsloping</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="ca">Number of Major Vessels (0–3)</label></td>
+                <td><input type="number" id="ca" name="ca" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="thal">Thalassemia</label></td>
+                <td>
+                    <select name="thal" id="thal" required>
+                        <option value="" disabled selected>Thalassemia</option>
+                        <option value="1">Fixed Defect</option>
+                        <option value="2">Normal</option>
+                        <option value="3">Reversable Defect</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit" style="background-color:chartreuse; padding : 10px 70px;">Predict</button>
+                </td>
+            </tr>
+
+            {% if result %}
+            <tr>
+                <td colspan="2" style="color: crimson; text-align: center;">
+                    <h2><strong>Prediction Result:</strong> {{ result }} </h2>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <a href="/" style="text-decoration: none;">
+                        <button type="button" style="background-color: #78c3d8; color: black; padding: 10px 20px; border: none; border-radius: 5px;">
+                            Try Again
+                        </button>
+                    </a>
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+    </form>
+</body>
+</html>
